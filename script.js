@@ -27,18 +27,6 @@
   }
   setInterval(nextHeroSlide, 5000);
 
-  // ── ABOUT SLIDESHOW ──
-  let aboutIdx = 0;
-  const aboutSlides = document.querySelectorAll('.about-img-slide');
-  const aboutDots = document.querySelectorAll('.adot');
-  function nextAboutSlide() {
-    aboutSlides[aboutIdx].classList.remove('active');
-    aboutDots[aboutIdx].style.cssText = 'width:8px;height:2px;background:var(--dim)';
-    aboutIdx = (aboutIdx + 1) % aboutSlides.length;
-    aboutSlides[aboutIdx].classList.add('active');
-    aboutDots[aboutIdx].style.cssText = 'width:24px;height:2px;background:var(--accent)';
-  }
-  setInterval(nextAboutSlide, 4000);
 
   // ── PROJECTS SCROLL-LOCK (directional flow) ──
   const projWrap = document.getElementById('projStickyWrap');

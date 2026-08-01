@@ -1,9 +1,9 @@
 :root {
     --bg: #050505;
     --bg2: #0a0a0a;
-    --white: #f0ede8;
-    --grey: #888880;
-    --dim: #333330;
+    --white: #ffffff;
+    --grey: #cbd5e1;
+    --dim: #374151;
     --accent: #d4ff00;
     --accent2: #ff4040;
     --nav-w: 72px;
@@ -215,17 +215,90 @@
     border-top: 1px solid var(--dim); overflow: hidden;
   }
   .about-left {
-    position: relative; overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 100px 60px;
+    background: #060606;
+    position: relative;
+    overflow: hidden;
     border-right: 1px solid var(--dim);
   }
-  .about-img-slide {
-    position: absolute; inset: 0; opacity: 0;
-    transition: opacity 1.4s ease;
+  .about-philosophy {
+    position: relative;
+    z-index: 2;
   }
-  .about-img-slide.active { opacity: 1; }
-  .about-img-inner {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
+  .philosophy-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .philosophy-quote {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1px;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    margin: 0;
+  }
+  .philosophy-bg-word {
+    position: absolute;
+    top: -24px;
+    left: -10px;
+    font-family: var(--font-display);
+    font-size: 90px;
+    font-weight: 800;
+    color: rgba(212, 255, 0, 0.015);
+    z-index: 1;
+    user-select: none;
+    letter-spacing: -4px;
+  }
+  .about-edu-card {
+    background: var(--bg2);
+    border: 1px solid var(--dim);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+    transition: border-color 0.3s ease;
+  }
+  .about-edu-card:hover {
+    border-color: var(--accent);
+  }
+  .about-edu-logo {
+    max-width: 90px;
+    max-height: 60px;
+    object-fit: contain;
+    filter: invert(1) brightness(0.9);
+  }
+  .about-edu-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .edu-degree {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .edu-institution {
+    font-size: 11px;
+    color: var(--grey);
+  }
+  .edu-timeline {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-top: 2px;
   }
   .about-right {
     padding: 100px 60px; display: flex;
@@ -859,7 +932,10 @@
 
     /* ── ABOUT ── */
     #about { grid-template-columns: 1fr; }
-    .about-left { min-height: 60vw; border-right: none; border-bottom: 1px solid var(--dim); }
+    .about-left {
+      min-height: auto; border-right: none; border-bottom: 1px solid var(--dim);
+      padding: 48px 24px; gap: 40px; display: flex; flex-direction: column;
+    }
     .about-right { padding: 48px 24px; }
     .section-title { font-size: clamp(32px, 8vw, 52px); letter-spacing: -1px; }
 
@@ -877,7 +953,7 @@
       grid-template-columns: 1fr; overflow: visible;
     }
     .project-display { display: none; } /* hide visual panel, show only info */
-    .project-info { position: relative; }
+    .project-info { position: relative; padding: 0; }
     .project-entry {
       position: relative !important; opacity: 1 !important;
       transform: none !important; pointer-events: auto !important;
@@ -933,6 +1009,7 @@
     .hero-right { min-height: 72vw; }
 
     .about-right { padding: 36px 18px; }
+    .about-left { padding: 36px 18px !important; gap: 32px; }
     .about-meta { grid-template-columns: 1fr 1fr; gap: 16px; }
 
     #skills { padding: 48px 18px; }

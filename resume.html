@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Thoufiq R — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #0a0a0a;
+            --text-primary: #f0ede8;
+            --text-secondary: #888880;
+            --accent: #d4ff00;
+            --border: #333330;
+            --font-display: 'Outfit', sans-serif;
+            --font-mono: 'DM Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .resume-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            max-width: 850px;
+            width: 100%;
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-print {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-print:hover {
+            background-color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 30px;
+        }
+
+        .header-title {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .header-title span {
+            color: var(--accent);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        .summary {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .edu-item, .exp-item {
+            margin-bottom: 20px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+        }
+
+        .item-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .item-meta {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .item-duration {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent);
+            text-align: right;
+        }
+
+        .item-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        .item-list li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .item-list li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-group {
+            border: 1px solid var(--border);
+            padding: 16px;
+        }
+
+        .skill-group-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .skill-list {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Print styling override */
+        @media print {
+            body {
+                background-color: #fff;
+                color: #000;
+                padding: 0;
+            }
+
+            .resume-container {
+                background-color: #fff;
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .btn-print {
+                display: none;
+            }
+
+            .header-title {
+                color: #000;
+            }
+
+            .header-title span {
+                color: #000;
+                text-decoration: underline;
+            }
+
+            .contact-info, .contact-info a {
+                color: #555;
+            }
+
+            .summary {
+                color: #333;
+            }
+
+            .section-title {
+                color: #000;
+                border-bottom: 1px solid #000;
+            }
+
+            .item-title {
+                color: #000;
+            }
+
+            .item-meta, .item-duration, .item-list li {
+                color: #333;
+            }
+
+            .item-list li::before {
+                color: #000;
+            }
+
+            .skill-group {
+                border: 1px solid #aaa;
+            }
+
+            .skill-group-title {
+                color: #000;
+            }
+
+            .skill-list {
+                color: #333;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <button class="btn-print" onclick="window.print()">PRINT / SAVE AS PDF</button>
+
+        <header>
+            <h1 class="header-title">Mohamed <span>Thoufiq R</span></h1>
+            <div class="contact-info">
+                <span>Email: <a href="mailto:thoufiq2005786@gmail.com">thoufiq2005786@gmail.com</a></span>
+                <span>Phone: <a href="tel:8778377482">8778377482</a></span>
+                <span>Location: Chennai, Tamil Nadu, India</span>
+                <span>LinkedIn: <a href="https://linkedin.com/in/mohamed-thoufiq" target="_blank">linkedin.com/in/mohamed-thoufiq</a></span>
+                <span>GitHub: <a href="https://github.com/mohamed-thoufiq" target="_blank">github.com/mohamed-thoufiq</a></span>
+            </div>
+        </header>
+
+        <p class="summary">
+            Computer Science undergraduate with hands-on experience in full-stack web development using HTML, CSS, JavaScript, and React. Built real-world projects including a Payroll Automation System during an internship with role-based access control and structured frontend architecture. Currently working with Asraaz Business Solutions developing client websites and designing social media creatives. Passionate about building user-focused applications and continuously improving full-stack development skills.
+        </p>
+
+        <section>
+            <div class="section-title">Education</div>
+            <div class="edu-item">
+                <div class="item-header">
+                    <div class="item-title">B.E in CSE</div>
+                    <div class="item-duration">2023 - Present</div>
+                </div>
+                <div class="item-meta">Aalim Muhammed Salegh College of Engineering, Avadi | Chennai, Tamil Nadu, India</div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">Internship & Projects</div>
+
+            <div class="exp-item">
+                <div class="item-header">
+                    <div class="item-title">Full-Stack Web Developer & Digital Media Manager</div>
+                    <div class="item-duration">Dec 2025 - Present</div>
+                </div>
+                <div class="item-meta">Asraaz Business Solutions | Chennai, India</div>
+                <ul class="item-list">
+                    <li>Develop and maintain websites for business clients using modern web technologies.</li>
+                    <li>Designed 20+ marketing posters and digital creatives for social media, improving client digital engagement.</li>
+                    <li>Manage social media accounts and branding content for client businesses.</li>
+                    <li>Collaborate with business teams to deliver user-focused digital solutions.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="item-header">
+                    <div class="item-title">Full-Stack Developer Intern</div>
+                    <div class="item-duration">Dec 2025 - Feb 2026</div>
+                </div>
+                <div class="item-meta">Adrovit Technologies (Naan Mudhalvan) | Remote</div>
+                <ul class="item-list">
+                    <li>Developed a full-stack Payroll Management System to automate payroll processing and employee management.</li>
+                    <li>Implemented a secure backend with role-based access control for Admin, Finance, and Employee users.</li>
+                    <li>Designed responsive frontend interfaces and integrated APIs for payroll calculations and data handling.</li>
+                    <li>Built the system with a focus on security, scalability, and reduced manual payroll errors.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <div class="item-header">
+                    <div class="item-title">Front-End Developer Intern</div>
+                    <div class="item-duration">Jul 2025 - Oct 2025</div>
+                </div>
+                <div class="item-meta">Unifien Mentor Pvt Ltd | Remote</div>
+                <ul class="item-list">
+                    <li>Gained hands-on experience in full-stack web development through real-world projects.</li>
+                    <li>Implemented Firebase integration with role-based authentication to enhance security and access control.</li>
+                    <li>Built interactive, user-focused front-end features using HTML, CSS, and JavaScript.</li>
+                    <li>Strengthened skills in data handling, cloud hosting, UI/UX design, and secure application development.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-title">Skills</div>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <div class="skill-group-title">Languages</div>
+                    <div class="skill-list">JavaScript (ES6+), Python, SQL, C++</div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-group-title">Frontend</div>
+                    <div class="skill-list">React, Next.js, HTML5, CSS3, Tailwind CSS</div>
+                </div>
+                <div class="skill-group">
+                    <div class="skill-group-title">Backend & Database</div>
+                    <div class="skill-list">Node.js, Express.js, MongoDB, Firebase</div>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-bottom: 0;">
+            <div class="section-title">Leadership & Activities</div>
+            <div class="exp-item" style="margin-bottom: 0;">
+                <div class="item-header">
+                    <div class="item-title">Main Student Coordinator</div>
+                    <div class="item-duration">2024 - 2026</div>
+                </div>
+                <div class="item-meta">College Cultural Festival & Campus Events</div>
+                <ul class="item-list">
+                    <li>Led a diverse team of student volunteers to organize and execute major college-wide cultural festivals and technical events.</li>
+                    <li>Managed end-to-end event logistics, scheduling, crowd management, and public relations, ensuring seamless operations under tight deadlines.</li>
+                    <li>Handled digital marketing and promotional outreach campaigns to boost student participation and inter-collegiate event registration.</li>
+                    <li>Collaborated closely with faculty heads and external vendors to manage event requirements, budgets, and resource allocation.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
